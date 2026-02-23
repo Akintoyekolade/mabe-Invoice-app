@@ -1,0 +1,860 @@
+/* ================================================================
+   MABE INVOICE GENERATOR — style.css
+   All invoice measurements sourced from Figma spec
+   ================================================================ */
+
+
+/* ── FONT: Objectivity ─────────────────────────────────────────── */
+/* Place Objectivity .woff files in the same folder as this CSS     */
+/* and uncomment the @font-face blocks below.                       */
+/* If files are not present, Outfit (Google Fonts) is the fallback. */
+
+@font-face {
+  font-family: 'Objectivity';
+  src: url('fonts/Objectivity-Light.otf') format('opentype');
+  font-weight: 300;
+}
+@font-face {
+  font-family: 'Objectivity';
+  src: url('fonts/Objectivity-Regular.otf') format('opentype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Objectivity';
+  src: url('fonts/Objectivity-Medium.otf') format('opentype');
+  font-weight: 500;
+}
+@font-face {
+  font-family: 'Objectivity';
+  src: url('fonts/Objectivity-Bold.otf') format('opentype');
+  font-weight: 700;
+}
+@font-face {
+  font-family: 'Objectivity';
+  src: url('fonts/Objectivity-RegularSlanted.otf') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+}
+
+
+/* ── DESIGN TOKENS ── */
+:root {
+  /* Brand */
+  --orange:        #E36832;
+  --black:         #111111;
+
+  /* App UI (dark sidebar) */
+  --panel-bg:      #161616;
+  --panel-border:  #2a2a2a;
+  --panel-input:   #202020;
+  --panel-text:    #e0e0e0;
+  --panel-muted:   #777;
+
+  /* App background */
+  --app-bg:        #EFEFED;
+
+  /* Invoice document — exact Figma values */
+  --inv-bg:        #F8F8F8;
+  --inv-font:      'Objectivity', 'Outfit', sans-serif;
+
+  /* Figma text colors */
+  --inv-dark:      #101010;
+  --inv-darker:    #00000F;
+  --inv-muted:     #797979;
+  --inv-num-color: #505050;
+  --inv-currency:  #9C9C9C;
+  --inv-thankyou:  #303030;
+
+  /* Figma borders */
+  --inv-border-light: rgba(0, 0, 0, 0.1);
+  --inv-border-mid:   rgba(0, 0, 0, 0.15);
+  --inv-border-strong: rgba(0, 0, 0, 0.2);
+
+  /* Spacing */
+  --radius:     10px;
+  --radius-sm:  6px;
+}
+
+@font-face {
+  font-family: 'Objectivity';
+  src: url('fonts/Objectivity-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* ── RESET --*/
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Outfit', sans-serif;
+  background: var(--app-bg);
+  color: var(--panel-text);
+}
+
+
+/* APP LAYOUT*/
+.app {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  min-height: 100vh;
+}
+
+
+/* LEFT PANEL — Form*/
+.form-panel {
+  background: var(--panel-bg);
+  height: 100vh;
+  overflow-y: auto;
+  position: sticky;
+  top: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a2a transparent;
+}
+
+.form-inner {
+  padding: 32px 26px 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+
+/* Brand */
+.brand { display: flex; flex-direction: column; gap: 4px; }
+
+.brand-mark {
+  max-width: 128px;
+}
+.brand-mark span { color: var(--orange); }
+
+.brand-tag {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--panel-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid var(--panel-border);
+}
+
+
+/* Form sections */
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-title {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--panel-muted);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pill {
+  background: var(--orange);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  letter-spacing: 0;
+}
+
+
+/* Fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #999;
+}
+
+.field input[type="text"],
+.field input[type="date"] {
+  background: var(--panel-input);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13.5px;
+  padding: 10px 13px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  color-scheme: dark;
+}
+
+.field input:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(227, 104, 50, 0.15);
+}
+
+/* Static display fields (Invoice # and auto-date) */
+.static-field {
+  background: var(--panel-input);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  font-size: 13.5px;
+  color: #777;
+}
+
+.static-field.--accent {
+  color: var(--orange);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+
+/* Line items list */
+#lineItemsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Single line item card */
+.line-item {
+  background: var(--panel-input);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  animation: fadeSlideIn 0.18s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.line-item input {
+  background: #181818;
+  border: 1px solid #2e2e2e;
+  border-radius: 4px;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  padding: 8px 10px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s;
+  color-scheme: dark;
+}
+
+.line-item input:focus { border-color: var(--orange); }
+.line-item input::placeholder { color: #444; }
+
+/* Remove button (×) */
+.btn-remove {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #444;
+  font-size: 15px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 4px;
+  transition: color 0.15s;
+}
+.btn-remove:hover { color: var(--orange); }
+
+/* Add item button */
+.btn-add-item {
+  background: transparent;
+  border: 1px dashed #2e2e2e;
+  border-radius: var(--radius-sm);
+  color: #555;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-add-item:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+
+/* Action buttons */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-preview {
+  background: var(--orange);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.02em;
+}
+.btn-preview:hover { background: #c95c28; transform: translateY(-1px); }
+.btn-preview:active { transform: translateY(0); }
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-dl {
+  flex: 1;
+  background: #1c1c1c;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  color: #999;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: all 0.2s;
+  letter-spacing: 0.03em;
+}
+
+.btn-dl.--pdf:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+  background: rgba(227,104,50,0.08);
+}
+.btn-dl.--jpg:hover {
+  border-color: #5aa3ff;
+  color: #5aa3ff;
+  background: rgba(90,163,255,0.08);
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   RIGHT PANEL — Preview
+   ════════════════════════════════════════════════════════════════ */
+.preview-panel {
+  padding: 32px 40px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+}
+
+.preview-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preview-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #888;
+}
+
+.preview-badge {
+  background: #e4e2dc;
+  color: #777;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Stage centers the invoice and allows scale on small screens */
+.preview-stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   INVOICE DOCUMENT
+   Exact Figma: 595px × 842px, background #F8F8F8
+   All inner values match Figma layer spec
+   ════════════════════════════════════════════════════════════════ */
+.invoice {
+  background: var(--inv-bg);
+  width: 595px;
+  min-height: 842px;
+  padding: 50px 36px 36px;   /* Figma left: 36px, top: ~50px for logo start at 55px */
+  font-family: var(--inv-font);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  box-shadow: 0 6px 50px rgba(0,0,0,0.13), 0 1px 10px rgba(0,0,0,0.06);
+  color: var(--inv-dark);
+  position: relative;
+}
+
+/* ── Invoice Header: Logo + INVOICE title ── */
+/* Figma: logo top 55.61px left 36px | title top 50.31px left 384.97px */
+.inv-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 30px;  /* gap to meta row */
+}
+
+.inv-logo {
+  /* Logo positioned at Figma left: 36px (already set by padding) */
+  padding-top: 4px;
+}
+
+/* Figma: font-weight 400, font-size 44px, letter-spacing -0.05em, uppercase */
+.inv-title {
+  font-family: var(--inv-font);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: #000;
+}
+
+
+/* ── Invoice Meta: Contact (left) + Number/Date (right) ── */
+/* Figma: contact top 123px | invoice num top 123px right-aligned */
+.inv-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+/* Left meta column */
+.inv-meta-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Contact info: Figma font-size 10px, color #101010, gap 12px */
+.inv-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.inv-contacts p {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--inv-dark);
+}
+
+/* Invoice to block: Figma top 186px, gap 8px */
+.inv-to-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Muted label: Figma color #797979, font-size 10px */
+.inv-muted {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  color: var(--inv-muted);
+  line-height: 1;
+}
+
+/* Client name: Figma font-size 12px, color #00000F */
+.inv-client {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  color: var(--inv-darker);
+  line-height: 1;
+}
+
+/* Right meta column */
+.inv-meta-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* Invoice number: Figma font-weight 500, font-size 14px, color #101010, right-aligned */
+.inv-num {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  color: var(--inv-dark);
+  text-align: right;
+  line-height: 1;
+}
+
+/* Invoice date row: Figma gap 8px */
+.inv-date-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Date value: Figma font-size 12px, color #00000F */
+.inv-date-val {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  color: var(--inv-darker);
+  line-height: 1;
+}
+
+
+/* ── Description Section ── */
+/* Figma: top 226px, left 35.86px, width 523.14px */
+.inv-desc-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+/* Heading wrapper: Figma padding 30px 0px, border-bottom 1px solid rgba(0,0,0,0.15) */
+.inv-desc-head {
+  padding: 10px 0 14px;
+  border-bottom: 1px solid var(--inv-border-mid);
+}
+
+/* "Description" title: Figma font-weight 500, font-size 30px, color #101010 */
+.inv-desc-title {
+  font-family: var(--inv-font);
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  color: var(--inv-dark);
+  line-height: 1;
+}
+
+/* Line items container: Figma gap 4px */
+.inv-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Single line item row:
+   Figma: height 50px, padding 20px, bg #fff, border 0.5px solid rgba(0,0,0,0.1), border-radius 6px */
+.inv-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 50px;
+  background: #ffffff;
+  border: 0.5px solid var(--inv-border-light);
+  border-radius: 6px;
+}
+
+/* Item description: Figma font-weight 500, font-size 14px, letter-spacing -0.03em, color #00000F */
+.inv-item-name {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--inv-darker);
+}
+
+/* Item amount wrapper (₦ + number) */
+.inv-item-amount {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+}
+
+/* Currency symbol: Figma font-weight 300, font-size 12px, color #9C9C9C */
+.inv-sym {
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: -0.05em;
+  color: var(--inv-currency);
+  line-height: 1.2;
+}
+
+/* Amount number: Figma font-weight 400, font-size 16px, color #505050 */
+.inv-item-val {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  color: var(--inv-num-color);
+  text-align: right;
+  line-height: 1;
+}
+
+
+/* Totals block: Figma right-aligned, padding 0px 20px, width 223px */
+.inv-totals {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0 20px;
+}
+
+/* Total / Due Date row: Figma padding 24px 0, gap between label and value */
+.inv-total-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  width: 183px;
+}
+
+/* Top total row has bottom border: Figma border-bottom 1px solid rgba(0,0,0,0.15) */
+.inv-total-line.--border {
+  border-bottom: 1px solid var(--inv-border-mid);
+}
+
+/* "Total" / "Due Date" label: Figma font-weight 400, font-size 14px, letter-spacing -0.03em */
+.inv-total-label {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--inv-darker);
+}
+
+/* Total amount wrapper */
+.inv-total-amount {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Total ₦: Figma font-weight 400, font-size 12px, color #090909 */
+.inv-total-amount .inv-sym {
+  color: #090909;
+  font-weight: 400;
+}
+
+/* Total number: Figma font-weight 400, font-size 16px, color #00000F */
+#invTotal {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  color: var(--inv-darker);
+}
+
+/* Due date value: Figma font-weight 400, font-size 16px, color #00000F */
+.inv-due-val {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  color: var(--inv-darker);
+}
+
+
+/* ── Footer divider: Figma border 1px solid rgba(0,0,0,0.2) ── */
+.inv-footer-divider {
+  border: none;
+  border-top: 1px solid var(--inv-border-strong);
+  margin: 16px 0 0;
+}
+
+
+/* ── Footer: Bank Details (left) + Thank you (right) ── */
+.inv-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 20px;
+}
+
+/* "Bank Details" heading: Figma font-weight 500, font-size 20px, color #101010 */
+.inv-bank-title {
+  font-family: var(--inv-font);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  color: var(--inv-dark);
+  margin-bottom: 14px;
+  line-height: 1;
+}
+
+/* Bank rows: Figma gap 16px */
+.inv-bank-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Each bank row: Figma gap 16px between label and value */
+.inv-bank-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Bank label: Figma font-weight 400, font-size 10px, color #797979 */
+.inv-bank-label {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  color: var(--inv-muted);
+  width: 76px;
+  flex-shrink: 0;
+}
+
+/* Bank value: Figma font-weight 400, font-size 14px, letter-spacing -0.03em, color #00000F */
+.inv-bank-val {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--inv-darker);
+  line-height: 1;
+}
+
+/* Thank you note: Figma font-style italic, font-weight 500, font-size 14px,
+   line-height 18px, letter-spacing -0.05em, color #303030, right-aligned */
+.inv-thankyou {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.05em;
+  color: var(--inv-thankyou);
+  text-align: right;
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   TOAST NOTIFICATION
+   ════════════════════════════════════════════════════════════════ */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: #111;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 13px 20px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--orange);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  z-index: 9999;
+  animation: toastIn 0.25s ease;
+}
+
+.toast.--out { animation: toastOut 0.25s ease forwards; }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastOut {
+  to   { opacity: 0; transform: translateY(16px); }
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   LOADING OVERLAY
+   ════════════════════════════════════════════════════════════════ */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  z-index: 9998;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255,255,255,0.15);
+  border-top-color: var(--orange);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 500;
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   RESPONSIVE — scale invoice on smaller screens
+   ════════════════════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .invoice {
+    transform: scale(0.85);
+    transform-origin: top center;
+    margin-bottom: -90px;
+  }
+}
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  .form-panel { height: auto; position: relative; }
+  .invoice {
+    transform: scale(0.6);
+    transform-origin: top center;
+    margin-bottom: -330px;
+  }
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   CAPTURE STATE — remove visual chrome during download
+   ════════════════════════════════════════════════════════════════ */
+.invoice.--capturing {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
