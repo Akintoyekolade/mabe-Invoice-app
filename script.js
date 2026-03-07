@@ -155,21 +155,50 @@ function bumpInvoiceNumber() {
 
 async function captureInvoice(scale) {
   const doc = document.getElementById('invoiceDoc');
-  doc.classList.add('--capturing');
 
-  const canvas = await html2canvas(doc, {
+  // Clone the invoice into an off-screen wrapper that is exactly 595x842
+  // so the capture is always perfectly centered and full-page
+  const wrapper = document.createElement('div');
+  wrapper.style.cssText = `
+    position: fixed;
+    top: -9999px;
+    left: -9999px;
+    width: 595px;
+    height: 842px;
+    overflow: hidden;
+    background: #F8F8F8;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  `;
+
+  const clone = doc.cloneNode(true);
+  clone.style.cssText = `
+    width: 595px;
+    min-height: 842px;
+    transform: none;
+    margin: 0;
+    box-shadow: none;
+    background: #F8F8F8;
+    flex-shrink: 0;
+  `;
+
+  wrapper.appendChild(clone);
+  document.body.appendChild(wrapper);
+
+  const canvas = await html2canvas(wrapper, {
     scale,
-    useCORS:       true,
+    useCORS:         true,
     backgroundColor: '#F8F8F8',
-    width:         595,
-    height:        doc.scrollHeight,
-    windowWidth:   595,
-    scrollX:       0,
-    scrollY:       0,
-    logging:       false,
+    width:           595,
+    height:          842,
+    windowWidth:     595,
+    scrollX:         0,
+    scrollY:         0,
+    logging:         false,
   });
 
-  doc.classList.remove('--capturing');
+  document.body.removeChild(wrapper);
   return canvas;
 }
 
@@ -191,12 +220,10 @@ async function downloadPDF() {
     const canvas = await captureInvoice(2);
     const imgData = canvas.toDataURL('image/png', 1.0);
 
-    const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: 'a4' });
+    const pdf  = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
     const pdfW = pdf.internal.pageSize.getWidth();
     const pdfH = pdf.internal.pageSize.getHeight();
-    const ratio = Math.min(pdfW / (canvas.width / 2), pdfH / (canvas.height / 2));
-
-    pdf.addImage(imgData, 'PNG', 0, 0, (canvas.width / 2) * ratio, (canvas.height / 2) * ratio);
+    pdf.addImage(imgData, 'PNG', 0, 0, pdfW, pdfH);
     pdf.save(buildFileName('pdf'));
 
     bumpInvoiceNumber();
